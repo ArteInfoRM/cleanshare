@@ -1,0 +1,211 @@
+<!doctype html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>cleanshare - README</title>
+    <style>
+        :root {
+            color-scheme: light;
+            --text: #1f2933;
+            --muted: #5f6b7a;
+            --border: #d8dee6;
+            --panel: #f6f8fa;
+            --accent: #0b7285;
+        }
+        body {
+            margin: 0;
+            background: #fff;
+            color: var(--text);
+            font: 15px/1.55 -apple-system, BlinkMacSystemFont, "Segoe UI", Arial, sans-serif;
+        }
+        main {
+            max-width: 1040px;
+            margin: 0 auto;
+            padding: 32px 24px 56px;
+        }
+        h1, h2, h3, h4 {
+            line-height: 1.25;
+            margin: 1.8em 0 .6em;
+        }
+        h1 {
+            margin-top: 0;
+            padding-bottom: 12px;
+            border-bottom: 1px solid var(--border);
+            font-size: 2rem;
+        }
+        h2 {
+            padding-bottom: 8px;
+            border-bottom: 1px solid var(--border);
+            font-size: 1.45rem;
+        }
+        h3 {
+            font-size: 1.18rem;
+        }
+        p {
+            margin: .7em 0;
+        }
+        a {
+            color: var(--accent);
+            text-decoration: none;
+        }
+        a:hover {
+            text-decoration: underline;
+        }
+        blockquote {
+            margin: 1em 0;
+            padding: .7em 1em;
+            color: var(--muted);
+            border-left: 4px solid var(--border);
+            background: var(--panel);
+        }
+        code {
+            padding: .15em .35em;
+            border-radius: 4px;
+            background: var(--panel);
+            font-family: Consolas, Monaco, "Courier New", monospace;
+            font-size: .92em;
+        }
+        pre {
+            overflow: auto;
+            padding: 14px;
+            border: 1px solid var(--border);
+            border-radius: 6px;
+            background: var(--panel);
+        }
+        pre code {
+            padding: 0;
+            background: transparent;
+        }
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 1em 0;
+        }
+        th, td {
+            padding: 8px 10px;
+            border: 1px solid var(--border);
+            vertical-align: top;
+        }
+        th {
+            background: var(--panel);
+            text-align: left;
+        }
+        ul, ol {
+            padding-left: 1.5em;
+        }
+        hr {
+            border: 0;
+            border-top: 1px solid var(--border);
+            margin: 2em 0;
+        }
+        .generated-note {
+            margin-bottom: 24px;
+            padding: 10px 12px;
+            border: 1px solid var(--border);
+            border-radius: 6px;
+            background: var(--panel);
+            color: var(--muted);
+            font-size: .92em;
+        }
+    </style>
+</head>
+<body>
+<main>
+    <div class="generated-note">Generated from the Markdown source included with the module.</div>
+<h1>📦 CleanShare – Simple &amp; Modern URL Sharing Button for PrestaShop</h1>
+<p><img alt="License: MIT" src="https://img.shields.io/badge/License-MIT-green.svg"> <img alt="Built for PrestaShop" src="https://img.shields.io/badge/Built%20for-PrestaShop-DF0067?logo=prestashop&amp;logoColor=white"></p>
+<p>CleanShare is a lightweight, modern, and fully responsive sharing module for PrestaShop. It allows customers to quickly share product URLs using either the native sharing interface of their device (Android/iOS/Windows) or a clean copy-to-clipboard fallback.</p>
+<p>You can display the share button inline on product pages, as a floating button, or both.</p>
+<hr>
+<h2>Blog categories</h2>
+<p>The floating button shares the category’s canonical URL when it belongs to the current shop. This works with both <code>tec_simpleblog</code> and <code>ph_simpleblog</code>. Catalog categories keep their regular PrestaShop links.</p>
+<h2>🚀 Features</h2>
+<h3>✔ Floating Share Button</h3>
+<p>A customizable floating button that stays visible on product pages. Options include:</p>
+<ul>
+<li>Left / Centered / Right position</li>
+<li>Bottom offset in pixels</li>
+<li>Custom z-index</li>
+<li>Background and text colors (normal + hover)</li>
+</ul>
+<h3>✔ Inline Share Button</h3>
+<p>Insert a share button directly into product details using:</p>
+<ul>
+<li><code>displayProductAdditionalInfo</code></li>
+<li><code>showProductCustomized</code></li>
+<li>or disable it entirely</li>
+</ul>
+<h3>✔ Web Share API + Fallback</h3>
+<ul>
+<li><strong>Mobile / Windows:</strong> Uses the native share popup when available</li>
+<li><strong>Desktop:</strong> Copies the clean URL to the clipboard</li>
+<li><strong>Toast notification</strong> confirms the action</li>
+</ul>
+<h3>✔ Clean &amp; Lightweight</h3>
+<ul>
+<li>No external libraries</li>
+<li>Minimal CSS/JS footprint</li>
+<li>No overrides</li>
+<li>Fast and safe</li>
+</ul>
+<h3>✔ Full Back Office Integration</h3>
+<ul>
+<li>Modern configuration page</li>
+<li>Input validation &amp; color sanitization</li>
+<li>Custom hints and descriptions for each option</li>
+<li>Translation-ready (EN, IT included)</li>
+</ul>
+<hr>
+<h2>🛡️ Technical Highlights</h2>
+<ul>
+<li>PrestaShop 1.7.8 / 8.x / 9.x</li>
+<li>Safe output escaping and clipboard logic</li>
+<li>Supports multiple share buttons on the same page</li>
+</ul>
+<hr>
+<h2>📁 Installation</h2>
+<ol>
+<li>Download the ZIP file</li>
+<li>Upload it through <em>Modules &gt; Module Manager &gt; Upload a module</em></li>
+<li>Configure it from the module settings panel</li>
+<li>Enable inline and/or floating button as desired</li>
+</ol>
+<p>No overrides, database changes, or core modifications.</p>
+<hr>
+<h2>🎯 Theme Integration (showProductCustomized Hook)</h2>
+<p>CleanShare can render the inline share button in two hooks:</p>
+<ul>
+<li><code>displayProductAdditionalInfo</code> (default)</li>
+<li><code>showProductCustomized</code></li>
+</ul>
+<p>Some themes do not implement <code>showProductCustomized</code> by default. If you want to use this hook, verify that it exists in your product template.</p>
+<h3>1. Locate your product template</h3>
+<p>Common paths are:</p>
+<ul>
+<li><code>themes/your-theme/templates/catalog/product.tpl</code></li>
+<li>or a partial such as:</li>
+</ul>
+<p>  <code>themes/your-theme/templates/catalog/_partials/product-additional-info.tpl</code></p>
+<h3>2. Insert the hook call manually</h3>
+<p>Add this line where you want the inline share button to appear:</p>
+<pre><code>{hook h=&#039;showProductCustomized&#039; product=$product}</code></pre>
+<h2>🌍 Translations</h2>
+<ul>
+<li>English (en)</li>
+<li>Italian (it)</li>
+</ul>
+<p>Additional translations can be added via: <strong>International → Translations → Installed modules</strong></p>
+<hr>
+<h2>📝 Changelog</h2>
+<p>See the complete changelog here: <strong><a href="CHANGELOG.md">CHANGELOG.md</a></strong></p>
+<hr>
+<h2>📄 License</h2>
+<p>Released under the <strong>MIT License</strong>. You are free to use, modify, and distribute this module.</p>
+<hr>
+<h2>🤝 Author</h2>
+<p>Developed by <strong>Tecnoacquisti.com® – Arte e Informatica</strong> https://www.tecnoacquisti.com</p>
+
+</main>
+</body>
+</html>

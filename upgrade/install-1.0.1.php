@@ -1,14 +1,11 @@
 <?php
 /**
- *  2009-2025 Tecnoacquisti.com
+ * CleanShare for PrestaShop
  *
- *  For support feel free to contact us on our website at https://www.tecnoacquisti.com
- *
- *  @author    Arte e Informatica <helpdesk@tecnoacquisti.com>
- *  @copyright 2009-2025 Arte e Informatica
- *  @license   One Paid Licence By WebSite Using This Module. No Rent. No Sell. No Share.
- *
- *  @version   1.0
+ * @author    Arte e Informatica <helpdesk@tecnoacquisti.com>
+ * @copyright 2009-2026 Arte e Informatica
+ * @license   https://opensource.org/licenses/MIT MIT License
+ * @version   1.0.3
  */
 if (!defined('_PS_VERSION_')) {
     exit;

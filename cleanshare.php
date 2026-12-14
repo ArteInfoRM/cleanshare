@@ -1,14 +1,11 @@
 <?php
 /**
- *  2009-2025 Tecnoacquisti.com
+ * CleanShare for PrestaShop
  *
- *  For support feel free to contact us on our website at https://www.tecnoacquisti.com
- *
- *  @author    Arte e Informatica <helpdesk@tecnoacquisti.com>
- *  @copyright 2009-2025 Arte e Informatica
- *  @license   One Paid Licence By WebSite Using This Module. No Rent. No Sell. No Share.
- *
- *  @version   1.0
+ * @author    Arte e Informatica <helpdesk@tecnoacquisti.com>
+ * @copyright 2009-2026 Arte e Informatica
+ * @license   https://opensource.org/licenses/MIT MIT License
+ * @version   1.0.3
  */
 if (!defined('_PS_VERSION_')) {
     exit;
@@ -30,7 +27,7 @@ class CleanShare extends Module
     {
         $this->name = 'cleanshare';
         $this->tab = 'front_office_features';
-        $this->version = '1.0.2';
+        $this->version = '1.0.3';
         $this->author = 'Tecnoacquisti.com';
         $this->need_instance = 0;
         $this->bootstrap = true;
@@ -157,10 +154,8 @@ class CleanShare extends Module
     }
 
     /**
-     * Sanitizza un colore esadecimale, con fallback.
-     *
-     * @param string|null $value
-     * @param string      $fallback
+     * Return the submitted hexadecimal color or the configured fallback
+     * when the input is missing, malformed or not a string.
      *
      * @return string
      */
@@ -434,15 +429,13 @@ class CleanShare extends Module
         } elseif ($pageProductId) {
             $cleanUrl = $link->getProductLink($pageProductId, null, null, null, $id_lang);
         } else {
-            // category
-            if ($controllerName === 'category') {
+            // Module category routes are independent of catalog categories.
+            if ($controllerName === 'category' && empty($this->context->controller->module->name)) {
                 $id_category = (int) Tools::getValue('id_category', 0);
                 if ($id_category) {
                     $cleanUrl = $link->getCategoryLink($id_category, null, $id_lang);
                 }
-            }
-            // cms
-            elseif ($controllerName === 'cms') {
+            } elseif ($controllerName === 'cms') {
                 $id_cms = (int) Tools::getValue('id_cms', 0);
                 if ($id_cms) {
                     if (class_exists('CMS')) {
@@ -455,9 +448,7 @@ class CleanShare extends Module
                         $cleanUrl = $link->getCMSLink($id_cms, null, $id_lang);
                     }
                 }
-            }
-            // manufacturer / brand
-            elseif ($controllerName === 'manufacturer' || $controllerName === 'brand') {
+            } elseif ($controllerName === 'manufacturer' || $controllerName === 'brand') {
                 $id_man = (int) Tools::getValue('id_manufacturer', Tools::getValue('id_brand', 0));
                 if ($id_man) {
                     if (class_exists('Manufacturer')) {
@@ -470,9 +461,7 @@ class CleanShare extends Module
                         $cleanUrl = $link->getManufacturerLink($id_man, null, $id_lang);
                     }
                 }
-            }
-            // supplier
-            elseif ($controllerName === 'supplier') {
+            } elseif ($controllerName === 'supplier') {
                 $id_sup = (int) Tools::getValue('id_supplier', 0);
                 if ($id_sup) {
                     if (class_exists('Supplier')) {
@@ -485,19 +474,29 @@ class CleanShare extends Module
                         $cleanUrl = $link->getSupplierLink($id_sup, null, $id_lang);
                     }
                 }
-            }
-            // controller di un modulo (es. blog/module front controller)
-            elseif (!empty($this->context->controller->module) && isset($this->context->controller->module->name)) {
+            } elseif (!empty($this->context->controller->module) && isset($this->context->controller->module->name)) {
                 $moduleName = $this->context->controller->module->name;
                 $moduleController = $controllerName ?: Tools::getValue('controller');
 
-                $paramsToPass = $_GET;
-                unset($paramsToPass['controller'], $paramsToPass['module'], $paramsToPass['fc']);
+                if ($moduleController === 'category') {
+                    $page = $this->context->smarty->getTemplateVars('page');
+                    $canonical = isset($page['canonical']) ? $page['canonical'] : '';
+                    $base = $link->getBaseLink((int) $this->context->shop->id, Tools::usingSecureMode());
+                    if (is_string($canonical) && filter_var($canonical, FILTER_VALIDATE_URL)
+                        && strpos($canonical, rtrim($base, '/') . '/') === 0) {
+                        $cleanUrl = $canonical;
+                    }
+                }
 
-                try {
-                    $cleanUrl = $link->getModuleLink($moduleName, $moduleController, $paramsToPass, $id_lang);
-                } catch (Exception $e) {
-                    $cleanUrl = '';
+                if ($cleanUrl === '') {
+                    $paramsToPass = $_GET;
+                    unset($paramsToPass['controller'], $paramsToPass['module'], $paramsToPass['fc']);
+
+                    try {
+                        $cleanUrl = $link->getModuleLink($moduleName, $moduleController, $paramsToPass, $id_lang);
+                    } catch (Exception $e) {
+                        $cleanUrl = '';
+                    }
                 }
             }
         }
@@ -521,6 +520,7 @@ class CleanShare extends Module
         if ($pos === 'displayProductAdditionalInfo') {
             return $this->shareLink($params);
         }
+
         return '';
     }
 
@@ -530,6 +530,7 @@ class CleanShare extends Module
         if ($pos === 'showProductCustomized') {
             return $this->shareLink($params);
         }
+
         return '';
     }
 

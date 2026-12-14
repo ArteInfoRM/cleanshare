@@ -1,9 +1,11 @@
 <?php
 /**
- * 2009-2025 Tecnoacquisti.com
+ * CleanShare for PrestaShop
  *
- * @author    Tecnoacquisti.com
- * @license   Academic Free License (AFL 3.0)
+ * @author    Arte e Informatica <helpdesk@tecnoacquisti.com>
+ * @copyright 2009-2026 Arte e Informatica
+ * @license   https://opensource.org/licenses/MIT MIT License
+ * @version   1.0.3
  */
 header('Expires: Mon, 26 Jul 1997 05:00:00 GMT');
 header('Last-Modified: ' . gmdate('D, d M Y H:i:s') . ' GMT');

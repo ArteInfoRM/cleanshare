@@ -1,14 +1,11 @@
 /**
- *  2009-2025 Tecnoacquisti.com
+ * CleanShare for PrestaShop
  *
- *  For support feel free to contact us on our website at http://www.tecnoacquisti.com
- *
- *  @author    Arte e Informatica <helpdesk@tecnoacquisti.com>
- *  @copyright 2009-2025 Arte e Informatica
- *  @license   http://opensource.org/licenses/afl-3.0.php  Academic Free License (AFL 3.0)
- *  @version   2.3.0
+ * @author    Arte e Informatica <helpdesk@tecnoacquisti.com>
+ * @copyright 2009-2026 Arte e Informatica
+ * @license   https://opensource.org/licenses/MIT MIT License
+ * @version   1.0.3
  */
-
 #cleanshare-toast {
     display:none;
     position:fixed;
@@ -51,4 +48,3 @@ button#cleanshare-btn:hover {
   margin-right: 6px;
   vertical-align: middle;
 }
-

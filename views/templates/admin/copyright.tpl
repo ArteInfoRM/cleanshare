@@ -1,16 +1,11 @@
 {*
-**
- *  2009-2025 Arte e Informatica
-*
-*  For support feel free to contact us on our website at http://www.arteinformatica.eu
-*
-*  @author    Arte e Informatica <admin@arteinformatica.eu>
-*  @copyright 2009-2025 Arte e Informatica
-*  @version   1.0.0
-*  @license   One Paid Licence By WebSite Using This Module. No Rent. No Sell. No Share.
-*
+ * CleanShare for PrestaShop
+ *
+ * @author    Arte e Informatica <helpdesk@tecnoacquisti.com>
+ * @copyright 2009-2026 Arte e Informatica
+ * @license   https://opensource.org/licenses/MIT MIT License
+ * @version   1.0.3
 *}
-
 <div class="panel">
     <h3><i class="icon-code"></i> {l s='Credits' mod='cleanshare'}</h3>
     <a href="https://www.tecnoacquisti.com" title="PrestaShop Modules" target="_blank">
@@ -32,4 +27,3 @@
     </p>
 
 </div>
-

@@ -1,7 +1,14 @@
 <?php
-
+/**
+ * CleanShare for PrestaShop
+ *
+ * @author    Arte e Informatica <helpdesk@tecnoacquisti.com>
+ * @copyright 2009-2026 Arte e Informatica
+ * @license   https://opensource.org/licenses/MIT MIT License
+ * @version   1.0.3
+ */
 global $_MODULE;
-$_MODULE = array();
+$_MODULE = [];
 $_MODULE['<{cleanshare}prestashop>cleanshare_3601b504d28d949ba104b8b3940dd1b3'] = 'Clean Share';
 $_MODULE['<{cleanshare}prestashop>cleanshare_ebe1f020f6de44759faa100506f9dd16'] = 'Creates clean product URLs for mobile sharing, ignoring UTM and tracking parameters.';
 $_MODULE['<{cleanshare}prestashop>cleanshare_96d4dadd096605d5813d2c6bdf82e82c'] = 'Settings saved';

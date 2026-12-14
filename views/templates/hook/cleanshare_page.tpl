@@ -1,16 +1,11 @@
 {*
-**
-*  2009-2025 Arte e Informatica
-*
-*  For support feel free to contact us on our website at http://www.tecnoacquisti.com
-*
-*  @author    Arte e Informatica <helpdesk@tecnoacquisti.com>
-*  @copyright 2009-2025 Arte e Informatica
-*  @version   1.0.0
-*  @license   One Paid Licence By WebSite Using This Module. No Rent. No Sell. No Share.
-*
+ * CleanShare for PrestaShop
+ *
+ * @author    Arte e Informatica <helpdesk@tecnoacquisti.com>
+ * @copyright 2009-2026 Arte e Informatica
+ * @license   https://opensource.org/licenses/MIT MIT License
+ * @version   1.0.3
 *}
-
 <script type="text/javascript">
   window.cleanshare = window.cleanshare || {};
   window.cleanshare.translations = {
@@ -19,4 +14,3 @@
     url_copied: '{l s='URL copied to clipboard' js=1 mod='cleanshare'}'
   };
 </script>
-

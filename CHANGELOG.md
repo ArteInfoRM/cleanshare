@@ -1,6 +1,14 @@
 # Changelog
 All notable changes to this project will be documented in this file.
 
+## [1.0.3] - 2026-12-14
+
+### Fixed
+- The floating share button now uses the shop's canonical URL for blog categories in `tec_simpleblog` and `ph_simpleblog`. Previously, it linked to the generic catalog category controller.
+
+### Compatibility
+- PrestaShop 1.7.8 / 8.x / 9.x. No database changes are required.
+
 ## [1.0.0] - 2025-10-17
 ### Added
 - Initial release of the **CleanShare** module for PrestaShop.

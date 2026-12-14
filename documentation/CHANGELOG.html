@@ -1,0 +1,167 @@
+<!doctype html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>cleanshare - Changelog</title>
+    <style>
+        :root {
+            color-scheme: light;
+            --text: #1f2933;
+            --muted: #5f6b7a;
+            --border: #d8dee6;
+            --panel: #f6f8fa;
+            --accent: #0b7285;
+        }
+        body {
+            margin: 0;
+            background: #fff;
+            color: var(--text);
+            font: 15px/1.55 -apple-system, BlinkMacSystemFont, "Segoe UI", Arial, sans-serif;
+        }
+        main {
+            max-width: 1040px;
+            margin: 0 auto;
+            padding: 32px 24px 56px;
+        }
+        h1, h2, h3, h4 {
+            line-height: 1.25;
+            margin: 1.8em 0 .6em;
+        }
+        h1 {
+            margin-top: 0;
+            padding-bottom: 12px;
+            border-bottom: 1px solid var(--border);
+            font-size: 2rem;
+        }
+        h2 {
+            padding-bottom: 8px;
+            border-bottom: 1px solid var(--border);
+            font-size: 1.45rem;
+        }
+        h3 {
+            font-size: 1.18rem;
+        }
+        p {
+            margin: .7em 0;
+        }
+        a {
+            color: var(--accent);
+            text-decoration: none;
+        }
+        a:hover {
+            text-decoration: underline;
+        }
+        blockquote {
+            margin: 1em 0;
+            padding: .7em 1em;
+            color: var(--muted);
+            border-left: 4px solid var(--border);
+            background: var(--panel);
+        }
+        code {
+            padding: .15em .35em;
+            border-radius: 4px;
+            background: var(--panel);
+            font-family: Consolas, Monaco, "Courier New", monospace;
+            font-size: .92em;
+        }
+        pre {
+            overflow: auto;
+            padding: 14px;
+            border: 1px solid var(--border);
+            border-radius: 6px;
+            background: var(--panel);
+        }
+        pre code {
+            padding: 0;
+            background: transparent;
+        }
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 1em 0;
+        }
+        th, td {
+            padding: 8px 10px;
+            border: 1px solid var(--border);
+            vertical-align: top;
+        }
+        th {
+            background: var(--panel);
+            text-align: left;
+        }
+        ul, ol {
+            padding-left: 1.5em;
+        }
+        hr {
+            border: 0;
+            border-top: 1px solid var(--border);
+            margin: 2em 0;
+        }
+        .generated-note {
+            margin-bottom: 24px;
+            padding: 10px 12px;
+            border: 1px solid var(--border);
+            border-radius: 6px;
+            background: var(--panel);
+            color: var(--muted);
+            font-size: .92em;
+        }
+    </style>
+</head>
+<body>
+<main>
+    <div class="generated-note">Generated from the Markdown source included with the module.</div>
+<h1>Changelog</h1>
+<p>All notable changes to this project will be documented in this file.</p>
+<h2>[1.0.3] - 2026-12-14</h2>
+<h3>Fixed</h3>
+<ul>
+<li>The floating share button now uses the shop&#039;s canonical URL for blog categories in <code>tec_simpleblog</code> and <code>ph_simpleblog</code>. Previously, it linked to the generic catalog category controller.</li>
+</ul>
+<h3>Compatibility</h3>
+<ul>
+<li>PrestaShop 1.7.8 / 8.x / 9.x. No database changes are required.</li>
+</ul>
+<h2>[1.0.0] - 2025-10-17</h2>
+<h3>Added</h3>
+<ul>
+<li>Initial release of the <strong>CleanShare</strong> module for PrestaShop.</li>
+<li>Provides integration and cleanup features for shared content.</li>
+</ul>
+<h2>[1.0.1] - 2025-11-16</h2>
+<h3>Added</h3>
+<ul>
+<li>Option to enable a floating share button across all pages.</li>
+<li>Configurable button <strong>position</strong> and <strong>color</strong>.</li>
+<li>Basic configuration options for enabling/disabling sharing features.</li>
+</ul>
+<h3>Improved</h3>
+<ul>
+<li>Better i18n support for UI messages.</li>
+</ul>
+<hr>
+<h2>[1.0.2] - 2025-11-17</h2>
+<h3>Improved</h3>
+<ul>
+<li>Refactored front-end JavaScript to support <strong>multiple share buttons</strong> on the same page (inline + floating) without conflicts.</li>
+<li>Introduced new CSS class-based structure (<code>.cleanshare-btn</code>, <code>.cleanshare-toast</code>, <code>.cleanshare-wrapper</code>) replacing the previous ID-based logic.</li>
+<li>Enhanced toast handling with per-button scope and safer fallback copy behavior.</li>
+<li>Refined Web Share API usage to prevent Android/WhatsApp from adding unwanted prefix text (e.g. &quot;Condividi&quot;).</li>
+</ul>
+<h3>Changed</h3>
+<ul>
+<li>Updated <code>cleanshare_button.tpl</code> and <code>cleanshare_float.tpl</code> to support the new class-based share button system.</li>
+<li>Cleaned and reorganized <code>cleanshare.js</code> for improved compatibility across Windows, macOS, Android and fallback support on Linux systems.</li>
+</ul>
+<h3>Fixed</h3>
+<ul>
+<li>Resolved conflict where enabling both inline and floating buttons caused the inline button to stop working.</li>
+<li>Fixed issue where Android shared messages included undesired prefix text.</li>
+<li>Ensured consistent share behavior across various OS/browser combinations.</li>
+</ul>
+
+</main>
+</body>
+</html>

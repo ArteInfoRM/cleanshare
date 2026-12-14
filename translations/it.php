@@ -1,5 +1,12 @@
 <?php
-
+/**
+ * CleanShare for PrestaShop
+ *
+ * @author    Arte e Informatica <helpdesk@tecnoacquisti.com>
+ * @copyright 2009-2026 Arte e Informatica
+ * @license   https://opensource.org/licenses/MIT MIT License
+ * @version   1.0.3
+ */
 global $_MODULE;
 $_MODULE = [];
 $_MODULE['<{cleanshare}prestashop>cleanshare_5a95a425f74314a96f13a2f136992178'] = 'Condividi';
